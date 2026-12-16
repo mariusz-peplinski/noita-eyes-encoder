@@ -2,7 +2,6 @@
 .page { max-width: 1060px; margin-inline: auto; padding: var(--mg-space-6) var(--mg-space-4) var(--mg-space-8); }
 .page__head { margin-bottom: var(--mg-space-5); }
 .page__head h1 { margin: 0; }
-.page__foot { margin-top: var(--mg-space-8); color: var(--mg-ink-2); }
 .panel { padding-top: var(--mg-space-5); }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mg-space-2) var(--mg-space-3); margin: var(--mg-space-6) 0 var(--mg-space-2); }
 .bar--first { margin-top: 0; }

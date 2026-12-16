@@ -1,14 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" class="mg" data-theme="light">
+<html lang="en" class="mg">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noita eye message encoder</title>
+<script>
+  // Follow the system's light or dark setting, also when it changes.
+  (function () {
+    var q = matchMedia('(prefers-color-scheme: light)');
+    function apply() {
+      if (q.matches) document.documentElement.setAttribute('data-theme', 'light');
+      else document.documentElement.removeAttribute('data-theme');
+    }
+    apply();
+    q.addEventListener('change', apply);
+  })();
+</script>
 <meta name="description" content="Write text as Noita eye messages, or read eye messages back as text.">
 <link rel="preload" href="magik-0.4.0/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="magik-0.4.0/fonts/IBMPlexSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="magik-0.4.0/dist/magik.min.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script src="magik-0.4.0/js/magik.js"></script>
 </head>
 <body>
@@ -81,12 +93,8 @@
     </div>
     <textarea class="mg-input mg-input--textarea" id="plain-out" rows="5" readonly spellcheck="false"></textarea>
   </div>
-
-  <footer class="page__foot mg-text-small">
-    <p>The cipher was solved in December 2026: seed by <a href="https://github.com/camelCase12/noita-brief">Chase Brower</a>, full method by <a href="https://github.com/Amon0x/noita-eyes">Amon0x</a>, on years of work by the <a href="https://github.com/Lymm37/eye-messages/wiki">Noita eye community</a>. Noita is a game by Nolla Games. <a href="https://github.com/mariusz-peplinski/noita-eyes-encoder">Source and details</a>.</p>
-  </footer>
 </main>
-<script src="eyes.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="eyes.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
