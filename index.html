@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noita eye message encoder</title>
+<meta name="description" content="Write text as Noita eye messages, or read eye messages back as text.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Noita eye messages</h1>
+    <div class="switch" role="tablist" aria-label="Mode">
+      <button id="tab-encode" role="tab" aria-selected="true" aria-controls="panel-encode">Encode</button>
+      <button id="tab-decode" role="tab" aria-selected="false" aria-controls="panel-decode">Decode</button>
+    </div>
+  </header>
+
+  <section id="panel-encode" role="tabpanel" aria-labelledby="tab-encode">
+    <label for="plain">Text</label>
+    <textarea id="plain" rows="4" spellcheck="false" autofocus></textarea>
+    <p class="hint">Letters, digits, space and <code>. , ?</code> can be written. Each line is a separate message.</p>
+    <p id="encode-error" class="error" role="alert" hidden></p>
+
+    <div class="bar">
+      <span class="label">Eyes</span>
+      <div class="switch small" role="group" aria-label="Image size">
+        <button data-zoom="1" aria-pressed="false">1x</button>
+        <button data-zoom="2" aria-pressed="true">2x</button>
+        <button data-zoom="4" aria-pressed="false">4x</button>
+      </div>
+      <span class="spacer"></span>
+      <span id="image-status" class="status" role="status"></span>
+      <button id="copy-image">Copy image</button>
+      <button id="save-image">Download PNG</button>
+    </div>
+    <div class="preview"><canvas id="canvas" width="1" height="1" aria-label="Eye message image"></canvas></div>
+
+    <div class="bar">
+      <label for="numbers-out" class="label">Numbers</label>
+      <span class="spacer"></span>
+      <span id="numbers-status" class="status" role="status"></span>
+      <button id="copy-numbers">Copy numbers</button>
+    </div>
+    <textarea id="numbers-out" rows="4" readonly spellcheck="false"></textarea>
+  </section>
+
+  <section id="panel-decode" role="tabpanel" aria-labelledby="tab-decode" hidden>
+    <div class="bar">
+      <label for="numbers-in" class="label">Numbers</label>
+      <span class="spacer"></span>
+      <span id="read-status" class="status" role="status"></span>
+      <button id="pick-image">Read from image</button>
+      <input id="file" type="file" accept="image/*" hidden>
+    </div>
+    <textarea id="numbers-in" rows="6" spellcheck="false" placeholder="50 66 5 48 62 13 75 29 24 61"></textarea>
+    <p class="hint">Numbers from 0 to 82, one message per line. You can also paste or drop an image made by this page.</p>
+    <p id="decode-error" class="error" role="alert" hidden></p>
+
+    <div class="bar">
+      <label for="plain-out" class="label">Text</label>
+      <span class="spacer"></span>
+      <span id="text-status" class="status" role="status"></span>
+      <button id="copy-text">Copy text</button>
+    </div>
+    <textarea id="plain-out" rows="5" readonly spellcheck="false"></textarea>
+  </section>
+
+  <footer>
+    <p>The cipher was solved in December 2026: seed by <a href="https://github.com/camelCase12/noita-brief">Chase Brower</a>, full method by <a href="https://github.com/Amon0x/noita-eyes">Amon0x</a>, on years of work by the <a href="https://github.com/Lymm37/eye-messages/wiki">Noita eye community</a>. Noita is a game by Nolla Games. <a href="https://github.com/mariusz-peplinski/noita-eyes-encoder">Source and details</a>.</p>
+  </footer>
+</main>
+<script src="eyes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
