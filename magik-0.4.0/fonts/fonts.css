@@ -1,0 +1,91 @@
+/* magik-design-system 0.4.0 */
+/* Magik Design System · fonts
+   IBM Plex Sans (300, 400, 400 italic, 500, 600) and Source Code Pro (400, 500), bundled as woff2,
+   plus Magik Glyphs. No CDN: works from file://, Vite and Electron.
+   Plex Sans: SIL Open Font License 1.1, see OFL.txt. Font version 3.005 (npm @ibm/plex-sans@1.1.0,
+   fonts/complete/woff2), unmodified. Do not upgrade to 3.006 (@ibm/plex-sans@2.0.0): its `mark`
+   feature treats the spacing accents ` ´ ¨ ˜ as combining marks, so "`merge`" renders as "mergè".
+   Source Code Pro: Adobe, SIL Open Font License 1.1 with Reserved Font Name "Source", see
+   OFL-SourceCodePro.txt. Upright 2.042, the release's WOFF2/TTF files, unmodified (only renamed).
+   Do not subset or edit them: a modified copy may not be called "Source".
+   Magik Glyphs: our own face, drawn on the Source Code Pro cell (scripts/build-glyphs.py): all 256
+   braille patterns U+2800–28FF as dots, and the bar squares ▪ ▫ on one outer box (Source Code
+   Pro's own pair round 1px apart at 13px). Part of this package, MIT. It is first in
+   --mg-font-mono and limited by unicode-range, so it draws nothing else.
+   Coverage: Latin incl. Polish (ą ć ę ł ń ó ś ź ż). Mono has box drawing (U+2500–257F), all block
+   elements (▁…█ ▏…▉ ▖…▟ ░▒▓), arrows ← ↖ ↑ ↗ → ↘ ↓ ↙, ✓ × » · … • ‖ ≡, ■ □ ▪ ▫ ● ○ ◦ ◉ ◌ ◆ ▲ ▶ ▸
+   and braille; it has no ✕, ⋯ or ◇. Sans has no box drawing or blocks: set ASCII in mono.
+
+   Old English Gothic Pixel PL (400) is the ornament face of .mg-text-ornament: a pixel blackletter
+   by ColorSwitchFan25 with Polish letters and missing punctuation added, version 1.0-pl2, from
+   github.com/mariusz-peplinski/old-english-gothic-pixel-pl. SIL Open Font License 1.1, see
+   OFL-OldEnglishGothicPixelPL.txt. A page that never uses the class never downloads the file.
+   One font pixel is 1/20 em: set it only at multiples of 20px.
+   Coverage: all of printable ASCII, ą ć ę ł ń ó ś ź ż and their capitals, – — … ‘ ’ ‚ “ ” „ « ».
+   Nothing else: no other accents, no € § © × ·, no arrows. A missing character is drawn in Plex
+   Sans in the middle of the word. */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("IBMPlexSans-Light.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("IBMPlexSans-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("IBMPlexSans-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("IBMPlexSans-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("IBMPlexSans-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Code Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("SourceCodePro-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Code Pro";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("SourceCodePro-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Magik Glyphs";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("MagikGlyphs-Regular.woff2") format("woff2");
+  unicode-range: U+25AA-25AB, U+2800-28FF;
+}
+@font-face {
+  font-family: "Old English Gothic Pixel PL";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("OldEnglishGothicPixelPL-Regular.woff2") format("woff2");
+}

@@ -1,73 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="mg" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noita eye message encoder</title>
 <meta name="description" content="Write text as Noita eye messages, or read eye messages back as text.">
+<link rel="preload" href="magik-0.4.0/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="magik-0.4.0/fonts/IBMPlexSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="magik-0.4.0/dist/magik.min.css">
 <link rel="stylesheet" href="style.css">
+<script src="magik-0.4.0/js/magik.js"></script>
 </head>
 <body>
-<main>
-  <header>
-    <h1>Noita eye messages</h1>
-    <div class="switch" role="tablist" aria-label="Mode">
-      <button id="tab-encode" role="tab" aria-selected="true" aria-controls="panel-encode">Encode</button>
-      <button id="tab-decode" role="tab" aria-selected="false" aria-controls="panel-decode">Decode</button>
-    </div>
+<main class="page">
+  <header class="page__head">
+    <h1 class="mg-text-heading"><span class="mg-caret" aria-hidden="true">^</span>Noita eye messages</h1>
   </header>
 
-  <section id="panel-encode" role="tabpanel" aria-labelledby="tab-encode">
-    <label for="plain">Text</label>
-    <textarea id="plain" rows="4" spellcheck="false" autofocus></textarea>
-    <p class="hint">Letters, digits, space and <code>. , ?</code> can be written. Each line is a separate message.</p>
-    <p id="encode-error" class="error" role="alert" hidden></p>
+  <div class="mg-tabs mg-tabs--rule" role="tablist" aria-label="Mode">
+    <button class="mg-tabs__tab" type="button" role="tab" id="tab-encode" aria-selected="true" aria-controls="panel-encode">Encode</button>
+    <button class="mg-tabs__tab" type="button" role="tab" id="tab-decode" aria-selected="false" aria-controls="panel-decode" tabindex="-1">Decode</button>
+  </div>
+
+  <div class="mg-tabpanel panel" role="tabpanel" id="panel-encode" aria-labelledby="tab-encode">
+    <div class="mg-field">
+      <label class="mg-label" for="plain">Text</label>
+      <textarea class="mg-input mg-input--textarea" id="plain" rows="4" spellcheck="false" aria-describedby="plain-hint encode-error"></textarea>
+      <p class="mg-hint" id="plain-hint">Letters, digits, space and <code class="mg-code">. , ?</code> can be written. Each line is a separate message.</p>
+      <p class="mg-hint mg-hint--error" id="encode-error" role="alert" hidden></p>
+    </div>
 
     <div class="bar">
-      <span class="label">Eyes</span>
-      <div class="switch small" role="group" aria-label="Image size">
-        <button data-zoom="1" aria-pressed="false">1x</button>
-        <button data-zoom="2" aria-pressed="true">2x</button>
-        <button data-zoom="4" aria-pressed="false">4x</button>
+      <span class="mg-label">Eyes</span>
+      <div class="mg-seg mg-seg--sm" role="radiogroup" aria-label="Image size">
+        <label class="mg-seg__item"><input type="radio" name="zoom" value="1"><span class="mg-seg__label">1x</span></label>
+        <label class="mg-seg__item"><input type="radio" name="zoom" value="2" checked><span class="mg-seg__label">2x</span></label>
+        <label class="mg-seg__item"><input type="radio" name="zoom" value="4"><span class="mg-seg__label">4x</span></label>
       </div>
-      <span class="spacer"></span>
-      <span id="image-status" class="status" role="status"></span>
-      <button id="copy-image">Copy image</button>
-      <button id="save-image">Download PNG</button>
+      <span class="mg-label">Background</span>
+      <div class="mg-seg mg-seg--sm" role="radiogroup" aria-label="Background">
+        <label class="mg-seg__item"><input type="radio" name="theme" value="white" checked><span class="mg-seg__label">White</span></label>
+        <label class="mg-seg__item"><input type="radio" name="theme" value="black"><span class="mg-seg__label">Black</span></label>
+        <label class="mg-seg__item"><input type="radio" name="theme" value="transparent"><span class="mg-seg__label">Transparent</span></label>
+      </div>
+      <span class="bar__space"></span>
+      <span class="mg-hint" id="image-status" role="status"></span>
+      <button class="mg-btn mg-btn--primary mg-btn--sm" type="button" id="copy-image">Copy image</button>
+      <button class="mg-btn mg-btn--secondary mg-btn--sm" type="button" id="save-image">Download PNG</button>
     </div>
-    <div class="preview"><canvas id="canvas" width="1" height="1" aria-label="Eye message image"></canvas></div>
+    <div class="mg-frame preview"><canvas id="canvas" width="1" height="1" aria-label="Eye message image"></canvas></div>
 
     <div class="bar">
-      <label for="numbers-out" class="label">Numbers</label>
-      <span class="spacer"></span>
-      <span id="numbers-status" class="status" role="status"></span>
-      <button id="copy-numbers">Copy numbers</button>
+      <label class="mg-label" for="numbers-out">Numbers</label>
+      <span class="bar__space"></span>
+      <span class="mg-hint" id="numbers-status" role="status"></span>
+      <button class="mg-btn mg-btn--secondary mg-btn--sm" type="button" id="copy-numbers">Copy numbers</button>
     </div>
-    <textarea id="numbers-out" rows="4" readonly spellcheck="false"></textarea>
-  </section>
+    <textarea class="mg-input mg-input--textarea mg-input--mono" id="numbers-out" rows="4" readonly spellcheck="false"></textarea>
+  </div>
 
-  <section id="panel-decode" role="tabpanel" aria-labelledby="tab-decode" hidden>
-    <div class="bar">
-      <label for="numbers-in" class="label">Numbers</label>
-      <span class="spacer"></span>
-      <span id="read-status" class="status" role="status"></span>
-      <button id="pick-image">Read from image</button>
+  <div class="mg-tabpanel panel" role="tabpanel" id="panel-decode" aria-labelledby="tab-decode" hidden>
+    <div class="bar bar--first">
+      <label class="mg-label" for="numbers-in">Numbers</label>
+      <span class="bar__space"></span>
+      <span class="mg-hint" id="read-status" role="status"></span>
+      <button class="mg-btn mg-btn--secondary mg-btn--sm" type="button" id="pick-image">Read from image</button>
       <input id="file" type="file" accept="image/*" hidden>
     </div>
-    <textarea id="numbers-in" rows="6" spellcheck="false" placeholder="50 66 5 48 62 13 75 29 24 61"></textarea>
-    <p class="hint">Numbers from 0 to 82, one message per line. You can also paste or drop an image made by this page.</p>
-    <p id="decode-error" class="error" role="alert" hidden></p>
+    <div class="mg-field">
+      <textarea class="mg-input mg-input--textarea mg-input--mono" id="numbers-in" rows="6" spellcheck="false" placeholder="50 66 5 48 62 13 75 29 24 61" aria-describedby="numbers-hint decode-error"></textarea>
+      <p class="mg-hint" id="numbers-hint">Numbers from 0 to 82, one message per line. You can also paste or drop an image made by this page.</p>
+      <p class="mg-hint mg-hint--error" id="decode-error" role="alert" hidden></p>
+    </div>
 
     <div class="bar">
-      <label for="plain-out" class="label">Text</label>
-      <span class="spacer"></span>
-      <span id="text-status" class="status" role="status"></span>
-      <button id="copy-text">Copy text</button>
+      <label class="mg-label" for="plain-out">Text</label>
+      <span class="bar__space"></span>
+      <span class="mg-hint" id="text-status" role="status"></span>
+      <button class="mg-btn mg-btn--secondary mg-btn--sm" type="button" id="copy-text">Copy text</button>
     </div>
-    <textarea id="plain-out" rows="5" readonly spellcheck="false"></textarea>
-  </section>
+    <textarea class="mg-input mg-input--textarea" id="plain-out" rows="5" readonly spellcheck="false"></textarea>
+  </div>
 
-  <footer>
+  <footer class="page__foot mg-text-small">
     <p>The cipher was solved in December 2026: seed by <a href="https://github.com/camelCase12/noita-brief">Chase Brower</a>, full method by <a href="https://github.com/Amon0x/noita-eyes">Amon0x</a>, on years of work by the <a href="https://github.com/Lymm37/eye-messages/wiki">Noita eye community</a>. Noita is a game by Nolla Games. <a href="https://github.com/mariusz-peplinski/noita-eyes-encoder">Source and details</a>.</p>
   </footer>
 </main>

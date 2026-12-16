@@ -1,57 +1,15 @@
-:root {
-  color-scheme: dark;
-  --bg: #121018;
-  --panel: #1b1823;
-  --line: #37324a;
-  --text: #ece4ce;
-  --dim: #a59e8f;
-  --accent: #e0b95c;
-  --error: #ff8f7a;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-main { max-width: 1060px; margin: 0 auto; padding: 24px 16px 48px; }
-header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 24px; }
-h1 { font-size: 1.4rem; margin: 0; font-weight: 600; }
-label, .label { color: var(--dim); font-size: 0.9rem; }
-textarea {
-  display: block; width: 100%; margin-top: 6px; padding: 10px 12px;
-  background: var(--panel); color: var(--text);
-  border: 1px solid var(--line); border-radius: 6px;
-  font: 15px/1.5 ui-monospace, Consolas, Menlo, monospace; resize: vertical;
-}
-textarea[readonly] { color: var(--dim); }
-button {
-  font: inherit; font-size: 0.9rem; color: var(--text); background: var(--panel);
-  border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer;
-}
-button:hover { border-color: var(--accent); }
-textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.switch { display: inline-flex; }
-.switch button { border-radius: 0; margin-left: -1px; padding: 6px 18px; }
-.switch.small button { padding: 4px 12px; }
-.switch button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
-.switch button:last-child { border-radius: 0 6px 6px 0; }
-.switch button[aria-selected="true"], .switch button[aria-pressed="true"] {
-  background: var(--accent); border-color: var(--accent); color: #17130a; font-weight: 600; position: relative;
-}
-.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px; }
-.spacer { flex: 1; }
-.status { color: var(--dim); font-size: 0.85rem; }
-.hint { color: var(--dim); font-size: 0.85rem; margin: 6px 0 0; }
-.error { color: var(--error); font-size: 0.9rem; margin: 6px 0 0; overflow-wrap: anywhere; }
-code { font-family: ui-monospace, Consolas, Menlo, monospace; }
-.preview {
-  margin-top: 6px; padding: 12px; overflow: auto; max-height: 75vh;
-  background: #0c0b10; border: 1px solid var(--line); border-radius: 6px;
-}
-canvas { display: block; image-rendering: pixelated; }
-section.drag textarea#numbers-in { border-color: var(--accent); border-style: dashed; }
-footer { margin-top: 40px; color: var(--dim); font-size: 0.85rem; }
-a { color: var(--accent); }
+/* Layout only. Colours, type and components come from Magik (magik-0.4.0/). */
+.page { max-width: 1060px; margin-inline: auto; padding: var(--mg-space-6) var(--mg-space-4) var(--mg-space-8); }
+.page__head { margin-bottom: var(--mg-space-5); }
+.page__head h1 { margin: 0; }
+.page__foot { margin-top: var(--mg-space-8); color: var(--mg-ink-2); }
+.panel { padding-top: var(--mg-space-5); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mg-space-2) var(--mg-space-3); margin: var(--mg-space-6) 0 var(--mg-space-2); }
+.bar--first { margin-top: 0; }
+.bar__space { flex: 1; }
+.bar .mg-label, .bar .mg-hint { margin: 0; }
+.preview { overflow: auto; max-height: 75vh; padding: var(--mg-space-3); }
+/* The canvas is shown at its own pixel size (set in app.js), never stretched or smoothed. */
+.preview > canvas { width: auto; max-width: none; image-rendering: pixelated; }
+.panel.is-drag #numbers-in { border-style: dashed; }
 [hidden] { display: none !important; }

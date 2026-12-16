@@ -136,12 +136,20 @@
     ['....###....', '..##...##..', '.#.......#.', '#....#....#', '.#..###..#.', '..##.#.##..', '....###....'],
     ['....###....', '..##...##..', '.#..#....#.', '#..###....#', '.#..#....#.', '..##...##..', '....###....']
   ];
-  var EW = 11, EH = 7, DX = 12, DY = 6, SHIFT = 6, MARGIN = 6, GAP_ROWS = 2;
-  var BG = [18, 16, 24], FG = [236, 228, 206];
+  // Spacing as in the game's wall of eyes: 1 px between eyes, rows touch, every
+  // second row is shifted by half an eye.
+  var EW = 11, EH = 7, DX = 12, DY = 7, SHIFT = 6, MARGIN = 4, GAP_ROWS = 2;
+  var THEMES = {
+    white: { bg: [255, 255, 255, 255], fg: [0, 0, 0, 255] },
+    black: { bg: [0, 0, 0, 255], fg: [255, 255, 255, 255] },
+    transparent: { bg: [0, 0, 0, 0], fg: [0, 0, 0, 255] }
+  };
 
   // messages: one list of eye rows per message. Returns {width, height, data} (RGBA).
-  function render(messages, scale) {
+  // Every eye pixel is drawn as a scale x scale block, so no size is a resized copy.
+  function render(messages, scale, theme) {
     scale = scale || 1;
+    var BG = THEMES[theme || 'white'].bg, FG = THEMES[theme || 'white'].fg;
     var all = [];
     messages.forEach(function (rows, i) {
       if (i) for (var g = 0; g < GAP_ROWS; g++) all.push([]);
@@ -155,7 +163,7 @@
     var W = (w1 + 2 * MARGIN) * scale, H = (h1 + 2 * MARGIN) * scale;
     var data = new Uint8ClampedArray(W * H * 4);
     for (var q = 0; q < W * H; q++) {
-      data[4 * q] = BG[0]; data[4 * q + 1] = BG[1]; data[4 * q + 2] = BG[2]; data[4 * q + 3] = 255;
+      data[4 * q] = BG[0]; data[4 * q + 1] = BG[1]; data[4 * q + 2] = BG[2]; data[4 * q + 3] = BG[3];
     }
     all.forEach(function (r, i) {
       r.forEach(function (dir, c) {
@@ -164,7 +172,7 @@
           if (EYES[dir][y][x] !== '#') continue;
           for (var sy = 0; sy < scale; sy++) for (var sx = 0; sx < scale; sx++) {
             var o = 4 * (((y0 + y) * scale + sy) * W + (x0 + x) * scale + sx);
-            data[o] = FG[0]; data[o + 1] = FG[1]; data[o + 2] = FG[2];
+            data[o] = FG[0]; data[o + 1] = FG[1]; data[o + 2] = FG[2]; data[o + 3] = FG[3];
           }
         }
       });
@@ -203,7 +211,7 @@
     if (x1 < 0 || !g) throw fail();
     var scale = g;
     var w1 = (x1 - x0 + 1) / scale, h1 = (y1 - y0 + 1) / scale;
-    if (w1 % 1 || h1 % 1 || h1 < EH + DY) throw fail();
+    if (w1 % 1 || h1 % 1 || h1 < 2 * EH) throw fail();
     var half = Math.floor(scale / 2);
     var at = function (cx, cy) { // 1x pixel inside the bounding box
       if (cx < 0 || cy < 0 || cx >= w1 || cy >= h1) return 0;

@@ -19,8 +19,8 @@ const sets = texts.map(t => [t]).concat([texts, game.map(m => m.text)]);
 let images = 0;
 for (const set of sets) {
   const symbols = set.map(E.encode);
-  for (const scale of [1, 2, 3, 4]) {
-    const img = E.render(symbols.map(s => E.symbolsToRows(s)), scale);
+  for (const scale of [1, 2, 3, 4]) for (const theme of ['white', 'black', 'transparent']) {
+    const img = E.render(symbols.map(s => E.symbolsToRows(s)), scale, theme);
     const back = E.readImage(img).map(E.rowsToSymbols);
     assert.deepStrictEqual(back, symbols, 'image round trip at ' + scale + 'x: ' + JSON.stringify(set).slice(0, 60));
     assert.deepStrictEqual(back.map(E.decode), set);
@@ -34,6 +34,12 @@ for (const set of sets) {
   const img = E.render(symbols.map(s => E.symbolsToRows(s)), 2);
   for (let i = 0; i < img.data.length; i += 4) for (let k = 0; k < 3; k++) img.data[i + k] = 255 - img.data[i + k];
   assert.deepStrictEqual(E.readImage(img).map(E.rowsToSymbols), symbols);
+}
+
+// Spacing as in the game: rows 7 px apart, eyes 12 px apart, second row shifted by 6.
+{
+  const img = E.render([E.symbolsToRows(E.encode(game[0].text))], 1);
+  assert.deepStrictEqual([img.width, img.height], [6 + 38 * 12 + 11 + 8, 8 * 7 + 8]);
 }
 
 // Input checks.

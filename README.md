@@ -4,7 +4,7 @@ Write any text as a Noita eye message, or read one back.
 
 **Page: https://mariusz-peplinski.github.io/noita-eyes-encoder/**
 
-- **Encode:** type text and get the eyes as an image, laid out as the game draws them (1x, 2x or 4x, copy or download), and the same message as a list of numbers.
+- **Encode:** type text and get the eyes as an image, laid out as the game draws them, and the same message as a list of numbers. The image comes in 1x, 2x or 4x, on a white, black or transparent background, to copy or download. Each size is drawn directly, one block of pixels per eye pixel, so nothing is resized or smoothed.
 - **Decode:** paste the numbers and get the text. An image made by this page can be pasted, dropped or uploaded instead.
 
 Everything runs in the browser. No build step and no dependencies.
@@ -41,7 +41,11 @@ The game's messages use only these 40 slots, so the characters of the other slot
 
 ## Reading images
 
-The decoder reads images made by this page at any whole-number zoom. It finds the plain background, measures the zoom from the pixel runs and matches each eye against the five eye shapes. It is not meant for screenshots of the game, photos, or images that were resized or saved as JPEG.
+The decoder reads images made by this page at any size and on any of the three backgrounds. It finds the plain background, measures the zoom from the pixel runs and matches each eye against the five eye shapes. It is not meant for screenshots of the game, photos, or images that were resized or saved as JPEG.
+
+## Design
+
+The page uses the [Magik](https://github.com/mariusz-peplinski/magik-css) design system (plain-CSS line, 0.4.0, light theme), vendored in `magik-0.4.0/` with its fonts and licences. `style.css` holds layout only.
 
 ## Tests
 

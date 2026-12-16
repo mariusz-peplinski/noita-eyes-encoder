@@ -5,27 +5,22 @@
 
   // ---------------------------------------------------------------- mode switch
 
-  var tabs = { encode: $('tab-encode'), decode: $('tab-decode') };
-  var panels = { encode: $('panel-encode'), decode: $('panel-decode') };
-  var mode = 'encode';
+  // Magik's script switches the tab panels; this only opens a tab from code.
   function setMode(m) {
-    mode = m;
-    Object.keys(tabs).forEach(function (k) {
-      tabs[k].setAttribute('aria-selected', String(k === m));
-      panels[k].hidden = k !== m;
-    });
+    var tab = $('tab-' + m);
+    if (tab.getAttribute('aria-selected') !== 'true') tab.click();
   }
-  tabs.encode.addEventListener('click', function () { setMode('encode'); });
-  tabs.decode.addEventListener('click', function () { setMode('decode'); });
 
   function flash(el, text) {
     el.textContent = text;
     clearTimeout(el._t);
     el._t = setTimeout(function () { el.textContent = ''; }, 2500);
   }
-  function showError(el, text) {
+  function showError(el, text, field) {
     el.hidden = !text;
-    el.textContent = text || '';
+    el.textContent = text ? '× Error: ' + text : '';
+    if (text) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
   }
   function copyText(text, statusEl) {
     navigator.clipboard.writeText(text).then(
@@ -36,33 +31,43 @@
   // ---------------------------------------------------------------- encode
 
   var canvas = $('canvas'), ctx = canvas.getContext('2d');
-  var zoom = 2;
+  var zoom = 2, theme = 'white';
 
   function updateEncode() {
     var symbols;
     try {
       symbols = E.splitMessages($('plain').value).map(E.encode).filter(function (s) { return s.length; });
-      showError($('encode-error'), '');
+      showError($('encode-error'), '', $('plain'));
     } catch (err) {
-      showError($('encode-error'), err.message);
+      showError($('encode-error'), err.message, $('plain'));
       return; // keep the last good image
     }
     $('numbers-out').value = symbols.map(function (s) { return s.join(' '); }).join('\n');
-    var img = E.render(symbols.map(function (s) { return E.symbolsToRows(s); }), zoom);
+    // The image is drawn at the chosen size, one block of pixels per eye pixel.
+    var img = E.render(symbols.map(function (s) { return E.symbolsToRows(s); }), zoom, theme);
     canvas.width = img.width;
     canvas.height = img.height;
     ctx.putImageData(new ImageData(img.data, img.width, img.height), 0, 0);
+    fitCanvas();
   }
 
+  // Show every image pixel on a whole number of screen pixels. Without this a
+  // scaled display (125 %, 150 %, browser zoom) makes the browser resample the
+  // preview unevenly. The image itself is not affected.
+  function fitCanvas() {
+    var dpr = window.devicePixelRatio || 1;
+    var k = Math.max(1, Math.round(dpr)) / dpr;
+    canvas.style.width = canvas.width * k + 'px';
+    canvas.style.height = canvas.height * k + 'px';
+  }
+  window.addEventListener('resize', fitCanvas); // browser zoom fires resize
+
   $('plain').addEventListener('input', updateEncode);
-  document.querySelectorAll('[data-zoom]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      zoom = Number(b.dataset.zoom);
-      document.querySelectorAll('[data-zoom]').forEach(function (o) {
-        o.setAttribute('aria-pressed', String(o === b));
-      });
-      updateEncode();
-    });
+  document.querySelectorAll('input[name="zoom"]').forEach(function (r) {
+    r.addEventListener('change', function () { zoom = Number(r.value); updateEncode(); });
+  });
+  document.querySelectorAll('input[name="theme"]').forEach(function (r) {
+    r.addEventListener('change', function () { theme = r.value; updateEncode(); });
   });
 
   $('copy-image').addEventListener('click', function () {
@@ -77,7 +82,7 @@
     canvas.toBlob(function (blob) {
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'eyes-' + zoom + 'x.png';
+      a.download = 'eyes-' + zoom + 'x-' + theme + '.png';
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     }, 'image/png');
@@ -89,10 +94,10 @@
   function updateDecode() {
     try {
       $('plain-out').value = E.parseNumbers($('numbers-in').value).map(E.decode).join('\n');
-      showError($('decode-error'), '');
+      showError($('decode-error'), '', $('numbers-in'));
     } catch (err) {
       $('plain-out').value = '';
-      showError($('decode-error'), err.message);
+      showError($('decode-error'), err.message, $('numbers-in'));
     }
   }
   $('numbers-in').addEventListener('input', updateDecode);
@@ -111,7 +116,7 @@
       var n = messages.reduce(function (a, s) { return a + s.length; }, 0);
       flash($('read-status'), 'Read ' + n + ' symbols from the image');
     }).catch(function (err) {
-      showError($('decode-error'), /eyes/.test(err.message) ? err.message : 'Could not open this file as an image.');
+      showError($('decode-error'), /eyes/.test(err.message) ? err.message : 'Could not open this file as an image.', $('numbers-in'));
     });
   }
 
@@ -132,15 +137,15 @@
     setMode('decode');
     readImageFile(f);
   });
-  var panel = panels.decode;
-  panel.addEventListener('dragover', function (e) { e.preventDefault(); panel.classList.add('drag'); });
-  panel.addEventListener('dragleave', function () { panel.classList.remove('drag'); });
+  var panel = $('panel-decode');
+  panel.addEventListener('dragover', function (e) { e.preventDefault(); panel.classList.add('is-drag'); });
+  panel.addEventListener('dragleave', function () { panel.classList.remove('is-drag'); });
   panel.addEventListener('drop', function (e) {
     e.preventDefault();
-    panel.classList.remove('drag');
+    panel.classList.remove('is-drag');
     var f = imageFrom(e.dataTransfer);
     if (f) readImageFile(f);
-    else showError($('decode-error'), 'Drop an image file.');
+    else showError($('decode-error'), 'Drop an image file.', $('numbers-in'));
   });
 
   // ---------------------------------------------------------------- start
